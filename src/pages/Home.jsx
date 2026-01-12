@@ -45,55 +45,55 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+  <div className="min-h-screen bg-black text-white">
 
-      <div className="sticky top-0 z-50 bg-black/95 backdrop-blur border-b border-gray-800 px-6 py-4">
+    <div className="sticky top-0 z-50 bg-black/95 backdrop-blur border-b border-gray-800 px-6 py-4">
 
-        <div className="flex justify-between items-center mb-4">
-          <h1 className="text-3xl font-bold text-red-600">
-            Movie Searching App
-          </h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-3xl font-bold text-red-600">
+          Movie Searching App
+        </h1>
 
-          <Link
-            to="/favourites"
-            className="flex items-center gap-1 text-red-500
-                      hover:text-red-400 hover:scale-105
-                      transition duration-200"
-          >
-            ❤️ Favorites
-          </Link>
-        </div>
-
-        {/* Search + Filter */}
-        <SearchBar
-          onSearch={(q) => {
-            setQuery(q);
-            setPage(1);
-          }}
-          onTypeChange={(t) => {
-            setType(t);
-            setPage(1);
-          }}
-        />
-
+        <Link
+          to="/favourites"
+          className="flex items-center gap-1 text-red-500
+                    hover:text-red-400 hover:scale-105
+                    transition duration-200"
+        >
+          Favorites
+        </Link>
       </div>
 
-      <div className="p-6">
-        {error && <p className="text-red-500">{error}</p>}
+      {/* Search + Filter */}
+      <SearchBar
+        onSearch={(q) => {
+          setQuery(q);
+          setPage(1);
+        }}
+        onTypeChange={(t) => {
+          setType(t);
+          setPage(1);
+        }}
+      />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {movies.map((movie) => (
-            <MovieCard
-              key={movie.imdbID}
-              movie={movie}
-              onFavClick={toggleFavourite}
-              isFav={favs.some((f) => f.imdbID === movie.imdbID)}
-            />
-          ))}
-        </div>
-
-        <Pagination page={page} setPage={setPage} />
-      </div>
     </div>
+
+    <div className="p-6">
+      {error && <p className="text-red-500">{error}</p>}
+
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        {movies.map((movie) => (
+          <MovieCard
+            key={movie.imdbID}
+            movie={movie}
+            onFavClick={toggleFavourite}
+            isFav={favs.some((f) => f.imdbID === movie.imdbID)}
+          />
+        ))}
+      </div>
+
+      <Pagination page={page} setPage={setPage} />
+    </div>
+  </div>
   );
 }
